@@ -3,7 +3,8 @@ import { Alert, AlertDescription } from '@chirag127/oriz-shell/ui/alert'
 import { Button } from '@chirag127/oriz-shell/ui/button'
 import { Label } from '@chirag127/oriz-shell/ui/label'
 import { Textarea } from '@chirag127/oriz-shell/ui/textarea'
-import { ALGOS, type Algo, type Encoding, hashBytes, hashText, encodeDigest } from '../lib/crypto'
+import { ALGOS, type Encoding, hashBytes, encodeDigest } from '../lib/crypto'
+import { textToBytes } from '../lib/codec'
 import { Digest } from './Digest'
 import { Field, Panel } from './Panel'
 import { Seg } from './Seg'
@@ -15,46 +16,54 @@ const encoders = ['hex', 'base64'] as const
 export function HashPanel() {
   const [text, setText] = useState('')
   const [enc, setEnc] = useState<Encoding>('hex')
-  const [digests, setDigests] = useState<Record<string, string>>({})
+  const [digests, setDigests] = useState<Record<string, ArrayBuffer>>({})
   const [fileInfo, setFileInfo] = useState<string>('')
   const [over, setOver] = useState(false)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
   const [ai, setAi] = useState<{ state: 'idle' | 'think' | 'done'; text: string }>({ state: 'idle', text: '' })
   const inputRef = useRef<HTMLInputElement>(null)
+  const requestRef = useRef(0)
 
-  const runText = async (v: string, e: Encoding) => {
+  const onText = async (v: string) => {
+    const request = ++requestRef.current
+    setText(v)
     setErr('')
     setFileInfo('')
-    if (!v) return setDigests({})
-    const out: Record<string, string> = {}
-    for (const a of ALGOS) out[a.id] = await hashText(v, a.id, e)
-    setDigests(out)
-  }
-
-  const onText = (v: string) => {
-    setText(v)
-    runText(v, enc)
-  }
-  const onEnc = (e: Encoding) => {
-    setEnc(e)
-    if (text) runText(text, e)
+    setDigests({})
+    setBusy(Boolean(v))
+    if (!v) return
+    try {
+      const buf = textToBytes(v)
+      const out: Record<string, ArrayBuffer> = {}
+      for (const a of ALGOS) out[a.id] = await hashBytes(buf, a.id)
+      if (request === requestRef.current) setDigests(out)
+    } catch (e) {
+      if (request === requestRef.current) setErr(e instanceof Error ? e.message : 'failed to hash text')
+    } finally {
+      if (request === requestRef.current) setBusy(false)
+    }
   }
 
   const hashFile = async (file: File) => {
+    const request = ++requestRef.current
     setErr('')
     setBusy(true)
     setText('')
+    setFileInfo('')
+    setDigests({})
     try {
       const buf = new Uint8Array(await file.arrayBuffer())
-      const out: Record<string, string> = {}
-      for (const a of ALGOS) out[a.id] = encodeDigest(await hashBytes(buf, a.id as Algo), enc)
-      setDigests(out)
-      setFileInfo(`${file.name} · ${formatBytes(file.size)}`)
+      const out: Record<string, ArrayBuffer> = {}
+      for (const a of ALGOS) out[a.id] = await hashBytes(buf, a.id)
+      if (request === requestRef.current) {
+        setDigests(out)
+        setFileInfo(`${file.name} · ${formatBytes(file.size)}`)
+      }
     } catch (e) {
-      setErr(e instanceof Error ? e.message : 'failed to read file')
+      if (request === requestRef.current) setErr(e instanceof Error ? e.message : 'failed to read file')
     } finally {
-      setBusy(false)
+      if (request === requestRef.current) setBusy(false)
     }
   }
 
@@ -93,14 +102,14 @@ export function HashPanel() {
       <input ref={inputRef} type="file" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) hashFile(f) }} />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Seg label="encoding" value={enc} options={encoders} onChange={onEnc} />
+        <Seg label="encoding" value={enc} options={encoders} onChange={setEnc} />
         <Button type="button" variant="outline" onClick={explain}>explain choice (AI)</Button>
       </div>
 
       {err && <Alert variant="destructive"><AlertDescription>{err}</AlertDescription></Alert>}
 
       {ALGOS.map((a) => (
-        <Digest key={a.id} label={a.label} value={digests[a.id] ?? ''} />
+        <Digest key={a.id} label={a.label} value={digests[a.id] ? encodeDigest(digests[a.id], enc) : ''} />
       ))}
 
       {ai.state !== 'idle' && (

@@ -12,7 +12,7 @@ export function Seg<T extends string>({
   onChange: (v: T) => void
 }) {
   return (
-    <div className="inline-flex gap-1" role="group" aria-label={label}>
+    <div className="inline-flex min-w-0 flex-wrap gap-1" role="group" aria-label={label}>
       {options.map((o) => (
         <Button
           key={o}

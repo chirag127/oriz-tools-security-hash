@@ -2,7 +2,7 @@
 
 > The vault — a client-side crypto & hash toolkit. SHA-1/256/384/512, HMAC, base64/hex, secure random bytes, a password generator, and UUID v4. No upload, no signup.
 
-[![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/chirag127/oriz-hash?style=social)](https://github.com/chirag127/oriz-hash/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/chirag127/oriz-hash)](https://github.com/chirag127/oriz-hash/commits/main)
 [![Deploy](https://github.com/chirag127/oriz-hash/actions/workflows/deploy.yml/badge.svg)](https://github.com/chirag127/oriz-hash/actions/workflows/deploy.yml)
@@ -122,7 +122,7 @@ Issues and PRs welcome. Keep all cryptography on native Web Crypto, keep it clie
 
 ## License
 
-[AGPL-3.0-or-later](./LICENSE) © Chirag Singhal
+[MIT](./LICENSE) © Chirag Singhal
 
 ## Author
 
