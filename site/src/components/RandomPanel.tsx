@@ -42,13 +42,16 @@ export function RandomPanel() {
     if (!pw) return
     setAi({ state: 'think', text: '' })
     try {
-      const { complete } = await import('@chirag127/oz-ai')
+      // Keep the optional AI bundle off first paint; load only after the user's action.
+      const { createAiClient } = await import('@chirag127/oriz-ai')
       // Never send the real secret. Describe the PATTERN only.
       const pattern = `length ${pw.length}, sets: ${[opts.lower && 'lower', opts.upper && 'upper', opts.digits && 'digits', opts.symbols && 'symbols'].filter(Boolean).join('+')}, ~${estimateStrength(pw).bits} bits entropy`
-      const out = await complete(
-        `Assess this password PATTERN (the actual password is NOT shared): ${pattern}. Is it strong enough for a bank login vs a throwaway account? 2 sentences.`,
-        { system: 'Concise security advisor. Never ask for the actual password.' },
-      )
+      const out = await createAiClient().chat({
+        messages: [
+          { role: 'system', content: 'Concise security advisor. Never ask for the actual password.' },
+          { role: 'user', content: `Assess this password PATTERN (the actual password is NOT shared): ${pattern}. Is it strong enough for a bank login vs a throwaway account? 2 sentences.` },
+        ],
+      }).text
       setAi({ state: 'done', text: out })
     } catch {
       setAi({ state: 'done', text: 'AI unavailable. Guide: ≥60 bits fine for most accounts, ≥90 bits for high-value (bank, email). Use a manager + unique per site.' })

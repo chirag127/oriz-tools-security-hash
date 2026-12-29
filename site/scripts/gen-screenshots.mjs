@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path'
 
 const dir = dirname(fileURLToPath(import.meta.url))
 const out = join(dir, '..', 'public', 'screenshots')
-const url = 'https://hash.oriz.in'
+const url = 'https://oriz.in/apps/hash/'
 const args = ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage']
 
 const browser = await chromium.launch({ args })

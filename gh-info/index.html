@@ -4,14 +4,23 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>oriz-hash — about this project</title>
-<meta name="description" content="About oriz-hash: a 100% client-side crypto & hash toolkit (SHA, HMAC, base64/hex, random, passwords, UUID). This is the project info page — the live app is at hash.oriz.in." />
+<meta name="description" content="About oriz-hash: a 100% client-side crypto & hash toolkit (SHA, HMAC, base64/hex, random, passwords, UUID). This is the project info page — the live app is at oriz.in/apps/hash/." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0e0f'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23c6ff35' font-family='monospace'%3E%23%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./oriz-design.css" />
   <script>
     const theme = matchMedia('(prefers-color-scheme: dark)');
-    const applyTheme = () => document.documentElement.classList.toggle('dark', theme.matches);
+    const applyTheme = () => {
+      let choice;
+      try { choice = localStorage.getItem('theme'); } catch {}
+      const dark = choice === 'dark' || (choice !== 'light' && theme.matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    };
     applyTheme();
     theme.addEventListener('change', applyTheme);
+    addEventListener('storage', (event) => {
+      if (event.key === 'theme' || event.key === null) applyTheme();
+    });
   </script>
   <style>
     .oriz-static .oriz-page { max-width: 52rem; padding-block: clamp(2rem, 6vw, 4rem); }
@@ -39,12 +48,12 @@
 <main id="main" tabindex="-1" class="oriz-page oriz-reading">
   <span class="tag">About this project</span>
   <h1>the <span class="mono">#</span> oriz-hash</h1>
-  <p class="lede">A crypto/hash toolkit — SHA, HMAC, base64/hex, random, passwords, UUID — that runs entirely in your browser. This page describes the project; the tool itself lives at hash.oriz.in.</p>
+  <p class="lede">A crypto/hash toolkit — SHA, HMAC, base64/hex, random, passwords, UUID — that runs entirely in your browser. This page describes the project; the tool itself lives at oriz.in/apps/hash/.</p>
 
   <div class="cta">
-    <a class="btn primary" href="https://hash.oriz.in">Open the live app &rarr;</a>
+    <a class="btn primary" href="https://oriz.in/apps/hash/">Open the live app &rarr;</a>
     <a class="btn" href="https://github.com/chirag127/oriz-hash">Source on GitHub</a>
-    <a class="btn" href="https://hash.oriz.in/llms.txt">llms.txt</a>
+    <a class="btn" href="https://oriz.in/apps/hash/llms.txt">llms.txt</a>
   </div>
 
   <section class="oriz-card">
@@ -77,13 +86,13 @@
 
   <section class="links">
     <h2>Links</h2>
-    <a href="https://hash.oriz.in">Live app &mdash; hash.oriz.in</a>
+    <a href="https://oriz.in/apps/hash/">Live app &mdash; oriz.in/apps/hash/</a>
     <a href="https://github.com/chirag127/oriz-hash">Source repository &mdash; github.com/chirag127/oriz-hash</a>
-    <a href="https://hash.oriz.in/llms.txt">llms.txt &mdash; for AI/agents</a>
-    <a href="https://hash.oriz.in/llms-full.txt">llms-full.txt &mdash; full content for LLM ingestion</a>
+    <a href="https://oriz.in/apps/hash/llms.txt">llms.txt &mdash; for AI/agents</a>
+    <a href="https://oriz.in/apps/hash/llms-full.txt">llms-full.txt &mdash; full content for LLM ingestion</a>
   </section>
 
-  <p class="note">Note: this is the project info page. For the actual tool, open <a href="https://hash.oriz.in">hash.oriz.in</a>.</p>
+  <p class="note">Note: this is the project info page. For the actual tool, open <a href="https://oriz.in/apps/hash/">oriz.in/apps/hash/</a>.</p>
   <footer>MIT &copy; 2026 Chirag Singhal &middot; part of the oriz.in fleet</footer>
 </main>
 </body>

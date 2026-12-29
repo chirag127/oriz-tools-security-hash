@@ -70,11 +70,14 @@ export function HashPanel() {
   const explain = async () => {
     setAi({ state: 'think', text: '' })
     try {
-      const { complete } = await import('@chirag127/oz-ai')
-      const out = await complete(
-        'In 3 short sentences, which of SHA-1, SHA-256, SHA-384, SHA-512 should I pick for a general integrity checksum today, and why avoid SHA-1?',
-        { system: 'You are a concise cryptography advisor. Plain text, no markdown headings.' },
-      )
+      // Keep the optional AI bundle off first paint; load only after the user's action.
+      const { createAiClient } = await import('@chirag127/oriz-ai')
+      const out = await createAiClient().chat({
+        messages: [
+          { role: 'system', content: 'You are a concise cryptography advisor. Plain text, no markdown headings.' },
+          { role: 'user', content: 'In 3 short sentences, which of SHA-1, SHA-256, SHA-384, SHA-512 should I pick for a general integrity checksum today, and why avoid SHA-1?' },
+        ],
+      }).text
       setAi({ state: 'done', text: out })
     } catch {
       setAi({ state: 'done', text: 'AI unavailable right now. Rule of thumb: SHA-256 for general use; SHA-512/384 for speed on 64-bit; never SHA-1 for security (collisions are practical).' })

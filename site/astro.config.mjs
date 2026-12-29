@@ -6,20 +6,23 @@ import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  site: 'https://hash.oriz.in',
+  site: 'https://oriz.in',
+  base: '/apps/hash/',
   output: 'static',
   integrations: [
     react(),
     sitemap(),
     AstroPWA({
+      base: '/apps/hash/',
+      scope: '/apps/hash/',
       registerType: 'autoUpdate',
       injectRegister: null,
       manifest: {
         name: 'oriz Hash',
         short_name: 'Hash',
-        id: '/',
-        start_url: '/',
-        scope: '/',
+        id: '/apps/hash/',
+        start_url: '/apps/hash/',
+        scope: '/apps/hash/',
         display: 'standalone',
         orientation: 'any',
         lang: 'en',
@@ -43,7 +46,9 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{html,js,css,svg,png,ico,woff,woff2}'],
-        navigateFallback: '/',
+        navigateFallback: '/apps/hash/',
+        navigateFallbackAllowlist: [/^\/apps\/hash\//],
+        navigateFallbackDenylist: [/^\/apps\/hash\/\.well-known\//],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/([^/]*\.)?(g4f\.dev|pollinations\.ai)\//,

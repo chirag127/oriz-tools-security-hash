@@ -14,10 +14,10 @@ You often need a quick hash, an HMAC, a base64 decode, or some secure random byt
 
 ## Links
 
-- **Live app:** https://hash.oriz.in
+- **Live app:** https://oriz.in/apps/hash/
 - **Info / landing page:** https://chirag127.github.io/oriz-hash/
 - **Repo:** https://github.com/chirag127/oriz-hash
-- **llms.txt:** https://hash.oriz.in/llms.txt
+- **llms.txt:** https://oriz.in/apps/hash/llms.txt
 
 ⭐ If this is useful, please **star the repo** — it helps others find it.
 

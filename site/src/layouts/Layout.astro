@@ -14,7 +14,8 @@ const {
   title = 'oriz Hash — Free SHA-256/512 & HMAC Generator, No Signup',
   description = 'Free online hash generator — SHA-1/256/384/512, HMAC, base64 & hex, random bytes, password generator, UUID. 100% in your browser, nothing uploaded, no signup.',
 } = Astro.props
-const origin = 'https://hash.oriz.in'
+const B = import.meta.env.BASE_URL
+const origin = new URL(B, Astro.site).href
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -22,24 +23,24 @@ const jsonLd = [
     name: 'oriz Hash',
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Web',
-    url: `${origin}/`,
+    url: origin,
     description,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   },
 ]
 const tools = [
-  { label: 'Hash', href: '/#hash' },
-  { label: 'HMAC', href: '/#hmac' },
-  { label: 'Base64 / Hex', href: '/#codec' },
-  { label: 'Random and passwords', href: '/#random' },
+  { label: 'Hash', href: `${B}#hash` },
+  { label: 'HMAC', href: `${B}#hmac` },
+  { label: 'Base64 / Hex', href: `${B}#codec` },
+  { label: 'Random and passwords', href: `${B}#random` },
 ]
 const nav = [{ label: 'Source', href: 'https://github.com/chirag127/oriz-hash' }]
-const ogImage = `${origin}/icons/icon-512.png`
+const ogImage = new URL('icons/icon-512.png', origin).href
 ---
 <Base title={title} description={description} siteName="Oriz Hash" siteUrl={origin} jsonLd={jsonLd}>
   <Fragment slot="head">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="icon" href={`${B}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${B}icons/icon-192.png`} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
@@ -48,7 +49,7 @@ const ogImage = `${origin}/icons/icon-512.png`
     {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
     <script src="/src/pwa.ts"></script>
   </Fragment>
-  <Header slot="header" name="Oriz Hash" homeHref="/" badge="HASH" section="Hash" nav={nav} tools={tools} />
+  <Header slot="header" name="Oriz Hash" homeHref={B} badge="HASH" section="Hash" nav={nav} tools={tools} />
   <Sidebar slot="sidebar" items={tools} label="Hash tools" />
   <slot />
   <Footer slot="footer" name="Oriz Hash" blurb="Hashes, HMAC, encoders and random generators that run in your browser." sectionTitle="Hash" links={nav} toolsTitle="Tools" tools={tools} credit="Nothing you type is uploaded." />

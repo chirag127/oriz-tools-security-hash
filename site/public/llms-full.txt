@@ -2,7 +2,7 @@
 
 Client-side crypto & hash toolkit. SHA-1/256/384/512, HMAC, base64 & hex, cryptographically secure random bytes, a password generator with a strength meter, and UUID v4 — all computed locally in your browser with the native Web Crypto API. No upload, no server, no signup. Nothing ever leaves your browser.
 
-Live app: https://hash.oriz.in
+Live app: https://oriz.in/apps/hash/
 Source: https://github.com/chirag127/oriz-hash
 License: MIT
 
@@ -38,7 +38,7 @@ Generate version-4 UUIDs via crypto.randomUUID (5 at a time).
 
 ## How to use
 
-1. Open https://hash.oriz.in.
+1. Open https://oriz.in/apps/hash/.
 2. Pick a tab: HASH, HMAC, BASE64/HEX, or RANDOM.
 3. Enter text or drop a file; results compute instantly and locally.
 4. Copy any output. Optionally install the app (PWA) for offline use.
