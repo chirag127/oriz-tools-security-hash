@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Alert, AlertDescription } from '@chirag127/oriz-shell/ui/alert'
-import { Label } from '@chirag127/oriz-shell/ui/label'
-import { NativeSelect, NativeSelectOption } from '@chirag127/oriz-shell/ui/native-select'
-import { Textarea } from '@chirag127/oriz-shell/ui/textarea'
+import { Alert, AlertDescription } from '@chirag127/oriz-ui/alert'
+import { Label } from '@chirag127/oriz-ui/label'
+import { NativeSelect, NativeSelectOption } from '@chirag127/oriz-ui/native-select'
+import { Textarea } from '@chirag127/oriz-ui/textarea'
 import {
   textToBase64, base64ToText, bytesToHex, hexToBytes,
   textToBytes, bytesToText, bytesToBase64, base64ToBytes,

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-ui/card'
 
 export function Panel({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (

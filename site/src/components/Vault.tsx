@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@chirag127/oriz-shell/ui/tabs'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@chirag127/oriz-ui/tabs'
 import { HashPanel } from './HashPanel'
 import { HmacPanel } from './HmacPanel'
 import { CodecPanel } from './CodecPanel'

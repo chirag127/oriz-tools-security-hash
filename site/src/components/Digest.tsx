@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Badge } from '@chirag127/oriz-shell/ui/badge'
-import { Button } from '@chirag127/oriz-shell/ui/button'
-import { Card, CardContent } from '@chirag127/oriz-shell/ui/card'
+import { Badge } from '@chirag127/oriz-ui/badge'
+import { Button } from '@chirag127/oriz-ui/button'
+import { Card, CardContent } from '@chirag127/oriz-ui/card'
 
 export function Digest({ label, value }: { label: string; value: string }) {
   const [copied, setCopied] = useState(false)
