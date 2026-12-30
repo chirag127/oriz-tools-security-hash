@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" class="oriz-static">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>oriz-hash — about this project</title>
+<meta name="description" content="About oriz-hash: a 100% client-side crypto & hash toolkit (SHA, HMAC, base64/hex, random, passwords, UUID). This is the project info page — the live app is at oriz.in/apps/hash/." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0e0f'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23c6ff35' font-family='monospace'%3E%23%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./oriz-design.css" />
+  <script>
+    const theme = matchMedia('(prefers-color-scheme: dark)');
+    const applyTheme = () => {
+      let choice;
+      try { choice = localStorage.getItem('theme'); } catch {}
+      const dark = choice === 'dark' || (choice === 'system' && theme.matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    };
+    applyTheme();
+    theme.addEventListener('change', applyTheme);
+    addEventListener('storage', (event) => {
+      if (event.key === 'theme' || event.key === null) applyTheme();
+    });
+  </script>
+  <style>
+    .oriz-static .oriz-page { max-width: 52rem; padding-block: clamp(2rem, 6vw, 4rem); }
+    h1 { margin-block: 1rem; }
+    h2 { margin-block: 2rem .75rem; }
+    a { color: var(--primary); }
+    .badge, .tag, .kicker { color: var(--muted-foreground); font-size: .875rem; letter-spacing: .06em; text-transform: uppercase; }
+    .lede, .lead, .tagline, .tech, .muted, .note, .sub { color: var(--muted-foreground); }
+    .grad, .mono, .dot, h1 .a { color: var(--primary); }
+    .cta, .cta-row, .links { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem 2rem; }
+    .btn, .cta > a, .links > a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .6rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); color: var(--card-foreground); font-size: 1rem; font-weight: 600; }
+    .btn:hover, .cta > a:hover, .links > a:hover { background: var(--muted); }
+    .btn.primary, .btn.btn--primary, .cta > .primary, .links > .primary, :is(.btn.primary, .btn.btn--primary, .cta > .primary, .links > .primary):hover { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+    .oriz-card, section { margin-block: 1.5rem; }
+    .oriz-grid .oriz-card { margin: 0; }
+    .oriz-card > b { display: block; }
+    .oriz-card > span { color: var(--muted-foreground); }
+    code { background: var(--muted); border-radius: var(--radius-sm); padding: .1rem .35rem; font-size: .9em; }
+    li { margin-block: .35rem; }
+    footer { margin-top: 2.5rem; font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <a class="oriz-skip" href="#main">Skip to content</a>
+<main id="main" tabindex="-1" class="oriz-page oriz-reading">
+  <span class="tag">About this project</span>
+  <h1>the <span class="mono">#</span> oriz-hash</h1>
+  <p class="lede">A crypto/hash toolkit — SHA, HMAC, base64/hex, random, passwords, UUID — that runs entirely in your browser. This page describes the project; the tool itself lives at oriz.in/apps/hash/.</p>
+
+  <div class="cta">
+    <a class="btn primary" href="https://oriz.in/apps/hash/">Open the live app &rarr;</a>
+    <a class="btn" href="https://github.com/chirag127/oriz-hash">Source on GitHub</a>
+    <a class="btn" href="https://oriz.in/apps/hash/llms.txt">llms.txt</a>
+  </div>
+
+  <section class="oriz-card">
+    <h2>What it is</h2>
+    <p>oriz-hash ("the vault") is a single-page, 100% client-side toolkit for the everyday cryptographic primitives developers reach for. Every operation uses the browser's native Web Crypto API — there is no backend, no file upload, no account, and no tracking.</p>
+  </section>
+
+  <section class="oriz-card">
+    <h2>Key features</h2>
+    <ul>
+      <li><strong>Hash</strong> — SHA-1, SHA-256, SHA-384, SHA-512 of text or any dropped file; hex or base64 output.</li>
+      <li><strong>HMAC</strong> — keyed MAC over a message; key as text/hex/base64, any SHA algorithm.</li>
+      <li><strong>Base64 / Hex</strong> — encode &amp; decode both ways, incl. hex&harr;base64 and URL-safe base64.</li>
+      <li><strong>Random bytes</strong> — cryptographically secure via <code>crypto.getRandomValues</code>; hex + base64.</li>
+      <li><strong>Password generator</strong> — CSPRNG, tunable sets, no-look-alike option, live entropy strength meter.</li>
+      <li><strong>UUID v4</strong> — via <code>crypto.randomUUID</code>.</li>
+    </ul>
+  </section>
+
+  <section class="oriz-card">
+    <h2>Tech</h2>
+    <ul>
+      <li>Client-only <strong>Astro</strong> (static) + React 19 islands + Tailwind v4.</li>
+      <li>Zero external crypto deps — native <code>crypto.subtle</code> / <code>crypto.getRandomValues</code> / <code>crypto.randomUUID</code>.</li>
+      <li>Optional AI polish via <strong>@chirag127/oz-ai</strong> (g4f, no key, multi-provider failover); core tools work if AI is down.</li>
+      <li><strong>PWA-installable</strong>, offline-capable.</li>
+      <li><strong>100% in-browser</strong> — no upload, no signup. Free &amp; open source (MIT).</li>
+    </ul>
+  </section>
+
+  <section class="links">
+    <h2>Links</h2>
+    <a href="https://oriz.in/apps/hash/">Live app &mdash; oriz.in/apps/hash/</a>
+    <a href="https://github.com/chirag127/oriz-hash">Source repository &mdash; github.com/chirag127/oriz-hash</a>
+    <a href="https://oriz.in/apps/hash/llms.txt">llms.txt &mdash; for AI/agents</a>
+    <a href="https://oriz.in/apps/hash/llms-full.txt">llms-full.txt &mdash; full content for LLM ingestion</a>
+  </section>
+
+  <p class="note">Note: this is the project info page. For the actual tool, open <a href="https://oriz.in/apps/hash/">oriz.in/apps/hash/</a>.</p>
+  <footer>MIT &copy; 2026 Chirag Singhal &middot; part of the oriz.in fleet</footer>
+</main>
+</body>
+</html>
