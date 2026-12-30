@@ -27,10 +27,10 @@ export default defineConfig({
         orientation: 'any',
         lang: 'en',
         dir: 'ltr',
-        description: 'Client-side crypto & hash toolkit — SHA, HMAC, base64/hex, random bytes, password generator, UUID. Nothing leaves your browser.',
+        description: 'Browser-based crypto and hash tools. Optional AI can send a generic hash question or password-pattern metadata to third-party providers.',
         categories: ['tools'],
-        background_color: '#0b0e0f',
-        theme_color: '#c6ff35',
+        background_color: '#f7f5f0',
+        theme_color: '#f7f5f0',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: 'icons/icon-256.png', sizes: '256x256', type: 'image/png', purpose: 'any' },
@@ -45,16 +45,16 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{html,js,css,svg,png,ico,woff,woff2}'],
+        globPatterns: ['**/*.{html,js,css,svg,png,ico,woff,woff2}', 'THIRD_PARTY_NOTICES.txt'],
         navigateFallback: '/apps/hash/',
-        navigateFallbackAllowlist: [/^\/apps\/hash\//],
-        navigateFallbackDenylist: [/^\/apps\/hash\/\.well-known\//],
+        // This single-page app has no path-based routes; never serve its shell for assets or legal URLs.
+        navigateFallbackAllowlist: [/^\/apps\/hash\/(?:\?.*)?$/],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/([^/]*\.)?(g4f\.dev|pollinations\.ai)\//,
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'ai-calls',
+              cacheName: 'oriz-hash-ai-calls',
               expiration: { maxEntries: 32, maxAgeSeconds: 60 * 60 * 24 },
               cacheableResponse: { statuses: [0, 200] },
             },

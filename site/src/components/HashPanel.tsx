@@ -106,7 +106,10 @@ export function HashPanel() {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Seg label="encoding" value={enc} options={encoders} onChange={setEnc} />
-        <Button type="button" variant="outline" onClick={explain}>explain choice (AI)</Button>
+        <div className="space-y-2">
+          <Button type="button" variant="outline" onClick={explain} aria-describedby="hash-ai-privacy">explain choice (AI)</Button>
+          <p id="hash-ai-privacy" className="text-sm text-muted-foreground">Optional AI can send a generic SHA question to third-party providers, not your message or file. Providers may log requests and connection data.</p>
+        </div>
       </div>
 
       {err && <Alert variant="destructive"><AlertDescription>{err}</AlertDescription></Alert>}

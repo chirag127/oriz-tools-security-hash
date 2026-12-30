@@ -102,7 +102,12 @@ export function RandomPanel() {
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Button type="button" onClick={genPw}>generate password</Button>
-        {pw && <Button type="button" variant="outline" onClick={assess}>assess (AI)</Button>}
+        {pw && (
+          <div className="space-y-2">
+            <Button type="button" variant="outline" onClick={assess} aria-describedby="password-ai-privacy">assess (AI)</Button>
+            <p id="password-ai-privacy" className="text-sm text-muted-foreground">Optional AI can send password length, selected character sets and estimated entropy to third-party providers, not the password itself. Providers may log requests and connection data.</p>
+          </div>
+        )}
       </div>
       {pwErr && <Alert variant="destructive"><AlertDescription>{pwErr}</AlertDescription></Alert>}
       {pw && (
@@ -127,7 +132,6 @@ export function RandomPanel() {
           </AlertDescription>
         </Alert>
       )}
-      <p className="text-sm text-muted-foreground">AI assess sends only the pattern (length + entropy), never the actual password.</p>
     </Panel>
   )
 }

@@ -1,0 +1,43 @@
+{
+  "slug": "hash",
+  "rows": [
+    {
+      "value": null,
+      "dark": false,
+      "writes": 0,
+      "h1": "Free hash generator"
+    },
+    {
+      "value": "invalid",
+      "dark": false,
+      "writes": 0,
+      "h1": "Free hash generator"
+    },
+    {
+      "value": "light",
+      "dark": false,
+      "writes": 0,
+      "h1": "Free hash generator"
+    },
+    {
+      "value": "dark",
+      "dark": true,
+      "writes": 0,
+      "h1": "Free hash generator"
+    },
+    {
+      "value": "system",
+      "dark": true,
+      "writes": 0,
+      "h1": "Free hash generator"
+    },
+    {
+      "value": "blocked",
+      "dark": false,
+      "writes": 0,
+      "h1": "Free hash generator"
+    }
+  ],
+  "files": 28,
+  "tree_sha256": "540df6d9a4a888f8ea701f6e1a3ce694a58d13f54d629435c89fab188a8b031d"
+}

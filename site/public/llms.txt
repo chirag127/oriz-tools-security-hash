@@ -1,8 +1,8 @@
 # oriz-hash
 
-> Client-side crypto & hash toolkit. SHA-1/256/384/512, HMAC, base64/hex, cryptographically-secure random bytes, password generator, and UUID v4 — computed entirely in your browser with the native Web Crypto API. No upload, no server, no signup.
+> Client-side crypto & hash toolkit. SHA-1/256/384/512, HMAC, base64/hex, cryptographically-secure random bytes, password generator, and UUID v4 — computed in your browser with the native Web Crypto API. Optional AI can send limited context to third-party providers. No signup.
 
-Live app: https://oriz.in/apps/hash/ — everything runs locally; nothing is ever sent to a server. Free and open source (MIT).
+Live app: https://oriz.in/apps/hash/ — core tools run locally. Free and open source (MIT).
 
 ## Tools
 
@@ -21,4 +21,4 @@ Live app: https://oriz.in/apps/hash/ — everything runs locally; nothing is eve
 
 ## Optional
 
-- AI polish: explains hash-algorithm choice and assesses a password pattern (never the secret itself) via @chirag127/oz-ai (g4f, no key, multi-provider failover). Core tools work even if AI is unavailable.
+- Optional AI explains hash-algorithm choice using a generic question and assesses a password pattern using length, selected character sets and estimated entropy, not the password itself. These requests can go to third-party providers, which may log requests and connection data. Core tools work even if AI is unavailable.

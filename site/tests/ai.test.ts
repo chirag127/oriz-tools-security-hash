@@ -78,13 +78,53 @@ vi.mock('../src/lib/password', () => ({
 function renderHash() { hooks.render(); return elements(HashPanel()) }
 function renderRandom() { hooks.render(); return elements(RandomPanel()) }
 
+function privacyNotice(tree: Element[], label: string) {
+  const action = button(tree, label)
+  const container = tree.find(e => e.type === 'div' && (Array.isArray(e.props.children) ? e.props.children : [e.props.children]).some((child: ReactNode) => child && typeof child === 'object' && 'type' in child && child.type === 'Button' && 'props' in child && (child as Element).props.children === label))
+  expect(container).toBeDefined()
+  const notice = elements(container!.props.children).find(e => e.props.id === action['aria-describedby'])
+  expect(notice).toBeDefined()
+  return text(notice)
+}
+
+it('shows the disclosure beside each AI action before it is invoked', () => {
+  const hash = renderHash()
+  const hashNotice = privacyNotice(hash, 'explain choice (AI)')
+  expect(hashNotice).toContain('generic SHA question')
+  expect(hashNotice).toContain('not your message or file')
+  expect(hashNotice).toContain('Providers may log requests and connection data')
+  expect(renderRandom().some(e => e.type === 'Button' && e.props.children === 'assess (AI)')).toBe(false)
+  button(renderRandom(), 'generate password').onClick()
+  const passwordNotice = privacyNotice(renderRandom(), 'assess (AI)')
+  expect(passwordNotice).toContain('password length, selected character sets and estimated entropy')
+  expect(passwordNotice).toContain('not the password itself')
+  expect(passwordNotice).toContain('Providers may log requests and connection data')
+  expect(transport.create).not.toHaveBeenCalled()
+})
+
 it('asks only the fixed checksum question after the explicit action', async () => {
-  renderHash()
+  const tree = renderHash()
+  await control(tree, e => e.type === 'Textarea' && e.props.id === 'hash-in').onChange({ target: { value: 'private hash input' } })
   expect(transport.create).not.toHaveBeenCalled()
   transport.chat.mockReturnValue({ text: Promise.resolve('Choose SHA-256. Avoid SHA-1.') })
   await button(renderHash(), 'explain choice (AI)').onClick()
+  expect(transport.create).toHaveBeenCalledWith()
+  expect(transport.chat.mock.calls[0][0]).not.toHaveProperty('privacy')
   expect(transport.chat.mock.calls[0][0].messages[1].content).toBe('In 3 short sentences, which of SHA-1, SHA-256, SHA-384, SHA-512 should I pick for a general integrity checksum today, and why avoid SHA-1?')
+  expect(JSON.stringify(transport.chat.mock.calls[0][0])).not.toContain('private hash input')
   expect(renderHash().some(e => text(e) === 'Choose SHA-256. Avoid SHA-1.')).toBe(true)
+})
+
+it('does not send a dropped file or its name when explaining hash choice', async () => {
+  const tree = renderHash()
+  const file = { name: 'private-file.txt', size: 14, arrayBuffer: async () => new TextEncoder().encode('private bytes').buffer }
+  await control(tree, e => e.type === 'input' && e.props.type === 'file').onChange({ target: { files: [file] } })
+  expect(transport.create).not.toHaveBeenCalled()
+  transport.chat.mockReturnValue({ text: Promise.resolve('Choose SHA-256.') })
+  await button(renderHash(), 'explain choice (AI)').onClick()
+  const request = JSON.stringify(transport.chat.mock.calls[0][0])
+  expect(request).not.toContain('private-file.txt')
+  expect(request).not.toContain('private bytes')
 })
 
 it('shows the offline checksum rule when the provider fails', async () => {
@@ -100,7 +140,9 @@ it('sends only password-pattern metadata, never the generated secret', async () 
   expect(transport.create).not.toHaveBeenCalled()
   transport.chat.mockReturnValue({ text: Promise.resolve('A strong pattern; use unique passwords.') })
   await button(renderRandom(), 'assess (AI)').onClick()
+  expect(transport.create).toHaveBeenCalledWith()
   const request = transport.chat.mock.calls[0][0]
+  expect(request).not.toHaveProperty('privacy')
   expect(request.messages[1].content).toContain('length 21, sets: lower+upper+digits+symbols, ~96 bits entropy')
   expect(JSON.stringify(request)).not.toContain('SYNTHETIC-secret-123!')
   expect(renderRandom().some(e => text(e) === 'A strong pattern; use unique passwords.')).toBe(true)

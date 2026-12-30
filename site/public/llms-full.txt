@@ -1,6 +1,6 @@
 # oriz-hash — the vault
 
-Client-side crypto & hash toolkit. SHA-1/256/384/512, HMAC, base64 & hex, cryptographically secure random bytes, a password generator with a strength meter, and UUID v4 — all computed locally in your browser with the native Web Crypto API. No upload, no server, no signup. Nothing ever leaves your browser.
+Client-side crypto & hash toolkit. SHA-1/256/384/512, HMAC, base64 & hex, cryptographically secure random bytes, a password generator with a strength meter, and UUID v4 are computed locally using the Web Crypto API. Optional AI can send limited context to third-party providers. No signup.
 
 Live app: https://oriz.in/apps/hash/
 Source: https://github.com/chirag127/oriz-hash
@@ -8,13 +8,12 @@ License: MIT
 
 ## What it is
 
-oriz-hash ("the vault") is a single-page, 100% client-side toolkit for the everyday cryptographic primitives developers reach for: hashing, HMAC, encoding conversions, secure randomness, password generation, and UUIDs. Every operation uses the browser's native crypto.subtle, crypto.getRandomValues, and crypto.randomUUID. There is no backend, no file upload, no account, and no tracking. It is installable as a PWA and works offline.
+oriz-hash ("the vault") is a single-page toolkit for hashing, HMAC, encoding conversions, secure randomness, password generation, and UUIDs. Core operations use the browser's native crypto.subtle, crypto.getRandomValues, and crypto.randomUUID. Optional AI actions can send limited context to third-party providers. Core tools are installable as a PWA and work offline; AI availability depends on the provider.
 
 ## Hero
 
-Badge: nothing leaves your browser.
 Heading: the vault.
-Summary: SHA-1/256/384/512, HMAC, base64 & hex, cryptographic random bytes, password generator with strength, and UUIDs — computed locally with the Web Crypto API. No upload, no server, no signup.
+Summary: SHA-1/256/384/512, HMAC, base64 & hex, cryptographic random bytes, password generator with strength, and UUIDs — computed locally with the Web Crypto API. Optional AI can send limited context to third-party providers.
 
 ## Tools
 
@@ -47,14 +46,14 @@ Generate version-4 UUIDs via crypto.randomUUID (5 at a time).
 
 - 100% client-side. No data is uploaded or sent to any server for the core tools.
 - Files dropped for hashing are read in-browser only; they are never transmitted.
-- The optional AI features send only non-secret context: for hashing, a generic question about SHA choice; for passwords, only the pattern (length, character sets, approximate entropy) — never the actual password.
-- No signup, no account, no cookies for tracking.
+- The optional AI features can send a generic question about SHA choice or password-pattern metadata (length, selected character sets and approximate entropy) to third-party providers, not the input message, file or actual password. Providers may log requests and connection data.
+- No signup or account is required.
 - Free and open source under the MIT license.
 
 ## FAQ
 
 Q: Are my files or text uploaded anywhere?
-A: No. All hashing, encoding, and random generation happen locally using the Web Crypto API. Nothing leaves your browser.
+A: Hashing, encoding, and random generation happen locally using the Web Crypto API. Optional AI actions can send a generic hash question or password-pattern metadata to third-party providers, not the input text or file.
 
 Q: Does the AI feature see my password?
 A: No. The password generator's AI "assess" only sends the pattern (length + character sets + entropy bits), never the secret itself.
@@ -63,7 +62,7 @@ Q: Which SHA should I use?
 A: SHA-256 for general use; SHA-384/512 can be faster on 64-bit systems. Avoid SHA-1 for security — collisions are practical.
 
 Q: Does it work offline?
-A: Yes. It is a PWA and can be installed and used offline.
+A: The core tools can be installed and used offline. Optional AI availability depends on the provider.
 
 Q: Is it free?
 A: Yes, free and open source (MIT).
@@ -72,6 +71,6 @@ A: Yes, free and open source (MIT).
 
 - Astro (static output) + React 19 islands + Tailwind v4.
 - Zero external crypto dependencies — native crypto.subtle, crypto.getRandomValues, crypto.randomUUID.
-- Shared @chirag127/oz-* packages for chrome, tokens, file utilities, and AI (oz-ai wraps g4f — keyless, multi-provider failover).
-- PWA-installable, offline-capable, no signup, no upload.
+- Shared Oriz packages for interface components and optional AI.
+- PWA-installable core tools, no signup; optional AI availability depends on the provider.
 - MIT licensed. Source at https://github.com/chirag127/oriz-hash.
